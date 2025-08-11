@@ -13,6 +13,8 @@ export default function App() {
     let pattern = new RegExp(inputRef.current.value.trim(), 'gi')
     setRegex(pattern)
     setSearchResult(sonnetsData.filter((item) => pattern.test(item.lines)))
+    setSearchInput('')
+    inputRef.current.value = ''
   }
 
   /* Challenge
@@ -31,10 +33,10 @@ export default function App() {
 
       <div className="sonnets-container">
         <div className="sonnet">
-          {searchResult.map((item) => {
+          {searchResult.map((item, index) => {
             return (
               <>
-                <h3>{item.number}</h3>
+                <h3 key={index}>{item.number}</h3>
                 {item.lines.map((line, idx) => {
                   return (
                     <p
@@ -42,7 +44,7 @@ export default function App() {
                       dangerouslySetInnerHTML={{
                         __html: line.replace(
                           regex,
-                          `<span>${searchInput}</span>`
+                          `<span>${regex.toString().split('/')[1]}</span>`
                         ),
                       }}
                     />
